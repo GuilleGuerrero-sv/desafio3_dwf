@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TicketApp - Registro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center py-12 px-4">
+
+<div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+    <h2 class="text-2xl font-bold mb-6 text-center text-blue-600">Crear Cuenta</h2>
+
+    <form id="registerForm" class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label for="firstname" class="block text-sm font-medium text-gray-700">Nombre</label>
+                <input type="text" id="firstname" class="mt-1 w-full px-3 py-2 border rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+            <div>
+                <label for="lastname" class="block text-sm font-medium text-gray-700">Apellido</label>
+                <input type="text" id="lastname" class="mt-1 w-full px-3 py-2 border rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            </div>
+        </div>
+
+        <div>
+            <label for="age" class="block text-sm font-medium text-gray-700">Edad</label>
+            <input type="number" id="age" min="17" class="mt-1 w-full px-3 py-2 border rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+            <span class="text-xs text-gray-500 mt-1 block">Debes ser mayor de 16 años para registrarte.</span>
+        </div>
+
+        <div>
+            <label for="username" class="block text-sm font-medium text-gray-700">Nombre de Usuario</label>
+            <input type="text" id="username" class="mt-1 w-full px-3 py-2 border rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+        </div>
+
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+            <input type="password" id="password" class="mt-1 w-full px-3 py-2 border rounded-md focus:ring-blue-500 focus:border-blue-500" required>
+        </div>
+
+        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition duration-300 font-semibold">
+            Registrarse
+        </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-gray-600">
+        ¿Ya tienes cuenta? <a href="index.html" class="text-blue-600 hover:underline font-medium">Inicia sesión aquí</a>
+    </p>
+</div>
+
+<script src="js/register.js"></script>
+</body>
+</html>
