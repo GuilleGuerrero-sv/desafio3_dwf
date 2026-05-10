@@ -2,6 +2,7 @@ package desafio.edu.udb.security;
 
 import desafio.edu.udb.models.User;
 import desafio.edu.udb.repositories.UserRepository;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -36,6 +37,7 @@ public class SecurityConfig {
         http
                 // 1. Deshabilitamos CSRF porque usaremos JWT (Stateless)
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+
                 .csrf(AbstractHttpConfigurer::disable)
 
                 // 2. Configuración de rutas (Ajustamos para incluir /oauth2/** como público)
@@ -72,6 +74,27 @@ public class SecurityConfig {
                 // 3. Configuración de Sesión: STATELESS (No guarda cookies, usa Tokens)
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                )
+
+                // --- AQUÍ ESTÁ EL CAMBIO MODERNO ---
+                .exceptionHandling(exceptions -> exceptions
+                        // 1. MANEJO DE 401 (Para cualquier ruta de la API sin token válido)
+                        .defaultAuthenticationEntryPointFor(
+                                (request, response, authException) -> {
+                                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                                    response.setContentType("application/json");
+                                    response.getWriter().write("{\"error\": \"Unauthorized\", \"message\": \"Token JWT faltante o invalido.\"}");
+                                },
+                                // Validación funcional de la URI sin clases deprecadas
+                                request -> request.getRequestURI().startsWith("/api")
+                        )
+
+                        // 2. MANEJO DE 403 (Para usuarios autenticados pero sin el rol o privilegios necesarios)
+                        .accessDeniedHandler((request, response, accessDeniedException) -> {
+                            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                            response.setContentType("application/json");
+                            response.getWriter().write("{\"error\": \"Forbidden\", \"message\": \"No tienes los privilegios necesarios para acceder a este recurso.\"}");
+                        })
                 )
 
                 // 4. NUEVA CONFIGURACIÓN DE OAUTH2 CON GITHUB
@@ -114,7 +137,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         // Permitimos el origen de Live Server (puedes añadir "http://localhost:5500" también)
-        configuration.setAllowedOrigins(Arrays.asList("http://127.0.0.1:5500", "http://localhost:5500"));
+        configuration.setAllowedOrigins(Arrays.asList("http://127.0.0.1:5500", "http://localhost:5500", "http://127.0.0.1:5501"));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "x-requested-with"));
         configuration.setAllowCredentials(true); // Permitir cookies/credenciales si fuesen necesarias

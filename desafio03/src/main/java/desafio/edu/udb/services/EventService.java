@@ -1,5 +1,6 @@
 package desafio.edu.udb.services;
 
+import desafio.edu.udb.exceptions.ResourceNotFoundException;
 import desafio.edu.udb.models.Event;
 import desafio.edu.udb.repositories.EventRepository;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +30,7 @@ public class EventService {
     // Obtener un evento por ID
     public Event getEventById(Long id) {
         Event event = eventRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Evento no encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("El evento con ID " + id + " no existe."));
         Integer vendidos = bookingRepository.getSumOfConfirmedTicketsByEvent(event.getIdEvent());
         event.setAvailableCapacity(event.getCapacity() - vendidos);
         return event;

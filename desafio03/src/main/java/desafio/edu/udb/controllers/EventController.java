@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -70,7 +71,7 @@ public class EventController {
                 """)))
     })
     @GetMapping
-    public Page<Event> getAllEvents(Pageable pageable) {
+    public Page<Event> getAllEvents(@ParameterObject Pageable pageable) {
         return eventService.getAllEvents(pageable);
     }
 

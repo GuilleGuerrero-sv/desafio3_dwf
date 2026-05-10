@@ -1,0 +1,27 @@
+# --- ARCHIVOS DE COMPILACIÓN (JAVA/MAVEN) ---
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# --- CONFIGURACIÓN DE IDEs (INTELLIJ, VS CODE, ECLIPSE) ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.vscode/
+*.sublime-workspace
+
+# --- ARCHIVOS DE SISTEMA OPERATIVO Y LOGS ---
+.DS_Store
+Thumbs.db
+*.log
+crashdump.log
+
+# --- CONFIGURACIONES LOCALES / SENSIBLES ---
+.env
+.env.local

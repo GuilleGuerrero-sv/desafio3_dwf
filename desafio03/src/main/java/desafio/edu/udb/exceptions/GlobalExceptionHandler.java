@@ -7,6 +7,8 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+// NUEVAS IMPORTACIONES
+import java.util.NoSuchElementException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -30,12 +32,34 @@ public class GlobalExceptionHandler {
         FieldError firstError = ex.getBindingResult().getFieldErrors().stream().findFirst().orElse(null);
 
         if (firstError != null) {
-            // Mandamos el mensaje exacto que configuramos en la anotación (ej: "Debes ser mayor de 16 años para registrarte")
+            // Mandamos el mensaje exacto que configuramos en la anotación
             response.put("message", firstError.getDefaultMessage());
         } else {
             response.put("message", "Error de validación en los datos enviados.");
         }
 
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+    }
+
+    // ==========================================
+    // NUEVOS MANEJADORES PARA EL ERROR 404
+    // ==========================================
+
+    // 3. Captura cuando haces un .get() sobre un Optional vacío de Java (Causa del Error 500 que tenías)
+    @ExceptionHandler(NoSuchElementException.class)
+    public ResponseEntity<Map<String, String>> handleNoSuchElementException(NoSuchElementException ex) {
+        Map<String, String> response = new HashMap<>();
+        response.put("error", "Not Found");
+        response.put("message", "El recurso solicitado no existe.");
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND); // Retorna HTTP 404
+    }
+
+    // 4. Captura una excepción personalizada si decides lanzarla con un "throw new ResourceNotFoundException(...)"
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleResourceNotFoundException(ResourceNotFoundException ex) {
+        Map<String, String> response = new HashMap<>();
+        response.put("error", "Not Found");
+        response.put("message", ex.getMessage());
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND); // Retorna HTTP 404
     }
 }
